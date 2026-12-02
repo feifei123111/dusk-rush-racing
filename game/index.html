@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dusk Rush — Amber Coast Grand Prix</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: #1a0b2e;
+  }
+  #game {
+    display: block; width: 100vw; height: 100vh;
+    image-rendering: auto; cursor: crosshair;
+    touch-action: none;
+  }
+  #fallback {
+    position: fixed; inset: 0; display: none;
+    align-items: center; justify-content: center;
+    color: #ffd9a0; font: 16px/1.5 system-ui, sans-serif; text-align: center;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720"></canvas>
+<div id="fallback">Dusk Rush needs JavaScript and a canvas to run.</div>
+<script type="module" src="./src/main.js"></script>
+<noscript><style>#fallback{display:flex}</style></noscript>
+</body>
+</html>
