@@ -2,7 +2,7 @@
 // into the output directory and writes the dossier the make.fun gate checks
 // against the same library, byte for byte. Standard library only, no
 // network, and deterministic: two runs write the same bytes.
-import { cpSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, cpSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
@@ -25,3 +25,6 @@ writeFileSync(join(outDir, 'dossier.json'), buildDossier(outDir, {
   game_max_files: 993,
   game_max_bytes: 50331648,
 }));
+// The dossier is a fresh file, so its mode comes from the umask; the
+// grader reads the output as another user, so make it world-readable.
+chmodSync(join(outDir, 'dossier.json'), 0o644);
